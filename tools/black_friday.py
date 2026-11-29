@@ -25,7 +25,11 @@ html.bf-on .bf-banner{display:block;position:relative;overflow:hidden;background
 .bf-title{margin:8px 0 2px;font-size:40px;line-height:1;font-weight:900;letter-spacing:1px;text-transform:uppercase;background:linear-gradient(90deg,#b8860b,#fff3c4,#d4af37,#fff,#d4af37,#b8860b);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:bf-brillo 3s linear infinite;filter:drop-shadow(0 0 10px rgba(212,175,55,.45))}
 .bf-sub{color:#f3f3f3;font-size:15px;font-weight:600;margin:6px 0 10px}
 .bf-sub b{color:#ffd54a}
+.bf-termina{color:#ffd54a;font-size:12px;font-weight:900;letter-spacing:2px;margin:0 0 6px}
 .bf-cd{display:inline-flex;gap:6px}
+.bf-reloj{display:none}
+html.bf-on .bf-reloj{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:0 0 12px;padding:9px 10px;border-radius:10px;background:#050505;border:1px solid #d4af37;color:#ffd54a;font-size:13px;font-weight:900;letter-spacing:1px}
+html.bf-on .bf-reloj b{color:#fff;font-size:17px;font-variant-numeric:tabular-nums;letter-spacing:.5px}
 .bf-cd span{min-width:46px;background:#141414;border:1px solid #d4af37;border-radius:8px;padding:5px 4px 3px;color:#fff;font-weight:800;font-size:20px;line-height:1}
 .bf-cd small{display:block;font-size:9px;font-weight:600;color:#bba25a;letter-spacing:1px;margin-top:3px}
 .bf-cta{display:block;margin:12px auto 0;max-width:320px;background:#ff2d2d;color:#fff;font-weight:800;font-size:15px;padding:11px 14px;border-radius:10px;box-shadow:0 0 18px rgba(255,45,45,.55);animation:bf-late 1.4s ease-in-out infinite}
@@ -99,6 +103,7 @@ html.bf-on .bf-txt small{font-size:12px;font-weight:700;opacity:.75;margin-top:1
     d.innerHTML = ch + '<div class="bf-in"><span class="bf-kick">'+(antes?'SE ADELANTÓ EL':'ESTAMOS DE')+'</span>'
       + '<div class="bf-title">Black Friday</div>'
       + '<div class="bf-sub">Cajas <b>GRATIS</b> en Dominio y Élite: <b>3 por el precio de 2</b> y <b>6 por el precio de 4</b></div>'
+      + '<div class="bf-termina">LA OFERTA TERMINA EN</div>'
       + '<div class="bf-cd" aria-label="Tiempo restante"><span id="bf-d">0<small>DÍAS</small></span><span id="bf-h">0<small>HORAS</small></span><span id="bf-m">0<small>MIN</small></span><span id="bf-s">0<small>SEG</small></span></div>'
       + '<span class="bf-cta">VER OFERTAS BLACK →</span></div>';
     d.addEventListener("click", function(){
@@ -115,6 +120,9 @@ html.bf-on .bf-txt small{font-size:12px;font-weight:700;opacity:.75;margin-top:1
         var el = document.getElementById("bf-"+k);
         if (el) el.firstChild.nodeValue = (v[k]<10?"0":"")+v[k];
       });
+      var z = function(n){return (n<10?"0":"")+n;};
+      var txt = (v.d>0 ? v.d+"d " : "") + z(v.h)+":"+z(v.m)+":"+z(v.s);
+      document.querySelectorAll(".bf-reloj b").forEach(function(b){ b.textContent = txt; });
     }
     tic(); setInterval(tic, 1000);
   }
@@ -134,9 +142,19 @@ html.bf-on .bf-txt small{font-size:12px;font-weight:700;opacity:.75;margin-top:1
       });
     });
   }
-  function todo(){ banner(); titulo(); cards(); }
+  function reloj(){
+    document.querySelectorAll(".eph-title").forEach(function(t){
+      var prev = t.previousElementSibling;
+      if (prev && prev.classList.contains("bf-reloj")) return;
+      var r = document.createElement("div");
+      r.className = "bf-reloj"; r.setAttribute("aria-label","Tiempo restante de la oferta");
+      r.innerHTML = '<span>⏳ LA OFERTA BLACK TERMINA EN</span><b>--:--:--</b>';
+      t.parentNode.insertBefore(r, t);
+    });
+  }
+  function todo(){ banner(); titulo(); reloj(); cards(); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", todo); else todo();
-  new MutationObserver(function(){titulo();cards();}).observe(document.documentElement, {childList:true, subtree:true});
+  new MutationObserver(function(){titulo();reloj();cards();}).observe(document.documentElement, {childList:true, subtree:true});
 })();
 </script>
 """ + FIN

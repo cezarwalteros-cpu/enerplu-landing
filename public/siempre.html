@@ -5644,6 +5644,7 @@ html .ep-root .eph-order.fc3 .eph-title{background:none!important;color:#111!imp
 })();
 </script>
 <!-- E10:FIN -->
+
 <!-- BF:INI -->
 <style id="bf-css">
 .bf-banner{display:none}
@@ -5655,13 +5656,17 @@ html.bf-on .bf-banner{display:block;position:relative;overflow:hidden;background
 .bf-title{margin:8px 0 2px;font-size:40px;line-height:1;font-weight:900;letter-spacing:1px;text-transform:uppercase;background:linear-gradient(90deg,#b8860b,#fff3c4,#d4af37,#fff,#d4af37,#b8860b);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:bf-brillo 3s linear infinite;filter:drop-shadow(0 0 10px rgba(212,175,55,.45))}
 .bf-sub{color:#f3f3f3;font-size:15px;font-weight:600;margin:6px 0 10px}
 .bf-sub b{color:#ffd54a}
-.bf-termina{color:#ffd54a;font-size:12px;font-weight:900;letter-spacing:2px;margin:0 0 6px}
-.bf-cd{display:inline-flex;gap:6px}
+.bf-termina{color:#d4af37;font-size:11px;font-weight:800;letter-spacing:3px;margin:2px 0 8px}
+.bf-t{display:inline-flex;align-items:flex-start;justify-content:center;gap:4px;font-family:inherit}
+.bf-u{display:flex;flex-direction:column;align-items:center;min-width:58px}
+.bf-u b{display:block;width:100%;box-sizing:border-box;padding:7px 6px 6px;border-radius:8px;background:linear-gradient(180deg,#232323 0%,#151515 50%,#0b0b0b 50%,#121212 100%);border:1px solid #3a3214;box-shadow:0 2px 0 #000,inset 0 1px 0 rgba(255,255,255,.06);color:#fff;font-size:30px;line-height:1;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:1px;text-align:center}
+.bf-u small{margin-top:5px;font-size:9.5px;font-weight:700;letter-spacing:2px;color:#a8955a}
+.bf-sep{color:#d4af37;font-size:26px;font-weight:800;line-height:44px;padding:0 1px}
 .bf-reloj{display:none}
-html.bf-on .bf-reloj{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:0 0 12px;padding:9px 10px;border-radius:10px;background:#050505;border:1px solid #d4af37;color:#ffd54a;font-size:13px;font-weight:900;letter-spacing:1px}
-html.bf-on .bf-reloj b{color:#fff;font-size:17px;font-variant-numeric:tabular-nums;letter-spacing:.5px}
-.bf-cd span{min-width:46px;background:#141414;border:1px solid #d4af37;border-radius:8px;padding:5px 4px 3px;color:#fff;font-weight:800;font-size:20px;line-height:1}
-.bf-cd small{display:block;font-size:9px;font-weight:600;color:#bba25a;letter-spacing:1px;margin-top:3px}
+html.bf-on .bf-reloj{display:block;text-align:center;margin:0 0 14px;padding:12px 10px 12px;border-radius:12px;background:#070707;border:1px solid #3a3214}
+html.bf-on .bf-reloj .bf-termina{margin:0 0 8px}
+html.bf-on .bf-reloj .bf-u{min-width:52px}
+html.bf-on .bf-reloj .bf-u b{font-size:26px}
 .bf-cta{display:block;margin:12px auto 0;max-width:320px;background:#ff2d2d;color:#fff;font-weight:800;font-size:15px;padding:11px 14px;border-radius:10px;box-shadow:0 0 18px rgba(255,45,45,.55);animation:bf-late 1.4s ease-in-out infinite}
 .bf-chispa{position:absolute;z-index:1;width:4px;height:4px;border-radius:50%;background:#ffe9a3;box-shadow:0 0 8px 2px #d4af37;opacity:0;animation:bf-chispa 2.6s ease-in-out infinite}
 @keyframes bf-giro{to{transform:rotate(360deg)}}
@@ -5724,6 +5729,10 @@ html.bf-on .bf-txt small{font-size:12px;font-weight:700;opacity:.75;margin-top:1
       if (t.textContent.indexOf("Black") < 0) t.textContent = "Ofertas Black Friday disponibles hoy";
     });
   }
+  var RELOJ_HTML = '<div class="bf-t" role="timer" aria-label="Tiempo restante de la oferta">'
+    + '<div class="bf-u"><b data-k="h">--</b><small>HORAS</small></div><span class="bf-sep">:</span>'
+    + '<div class="bf-u"><b data-k="m">--</b><small>MIN</small></div><span class="bf-sep">:</span>'
+    + '<div class="bf-u"><b data-k="s">--</b><small>SEG</small></div></div>';
   function banner(){
     if (document.querySelector(".bf-banner")) return;
     var d = document.createElement("div");
@@ -5734,7 +5743,7 @@ html.bf-on .bf-txt small{font-size:12px;font-weight:700;opacity:.75;margin-top:1
       + '<div class="bf-title">Black Friday</div>'
       + '<div class="bf-sub">Cajas <b>GRATIS</b> en Dominio y Élite: <b>3 por el precio de 2</b> y <b>6 por el precio de 4</b></div>'
       + '<div class="bf-termina">LA OFERTA TERMINA EN</div>'
-      + '<div class="bf-cd" aria-label="Tiempo restante"><span id="bf-d">0<small>DÍAS</small></span><span id="bf-h">0<small>HORAS</small></span><span id="bf-m">0<small>MIN</small></span><span id="bf-s">0<small>SEG</small></span></div>'
+      + RELOJ_HTML
       + '<span class="bf-cta">VER OFERTAS BLACK →</span></div>';
     d.addEventListener("click", function(){
       var w = document.querySelector("#ep-offer-widget, .ep-plans");
@@ -5744,15 +5753,10 @@ html.bf-on .bf-txt small{font-size:12px;font-weight:700;opacity:.75;margin-top:1
     if (barra && barra.parentNode) barra.parentNode.insertBefore(d, barra.nextSibling);
     else document.body.insertBefore(d, document.body.firstChild);
     function tic(){
-      var r = Math.max(0, FIN - Date.now()), s = Math.floor(r/1000);
-      var v = {d:Math.floor(s/86400), h:Math.floor(s%86400/3600), m:Math.floor(s%3600/60), s:s%60};
-      ["d","h","m","s"].forEach(function(k){
-        var el = document.getElementById("bf-"+k);
-        if (el) el.firstChild.nodeValue = (v[k]<10?"0":"")+v[k];
-      });
+      var r = Math.max(0, FIN - Date.now()), t = Math.floor(r/1000);
       var z = function(n){return (n<10?"0":"")+n;};
-      var txt = (v.d>0 ? v.d+"d " : "") + z(v.h)+":"+z(v.m)+":"+z(v.s);
-      document.querySelectorAll(".bf-reloj b").forEach(function(b){ b.textContent = txt; });
+      var v = {h:z(Math.floor(t/3600)), m:z(Math.floor(t%3600/60)), s:z(t%60)};
+      document.querySelectorAll(".bf-t b[data-k]").forEach(function(b){ b.textContent = v[b.getAttribute("data-k")]; });
     }
     tic(); setInterval(tic, 1000);
   }
@@ -5778,7 +5782,7 @@ html.bf-on .bf-txt small{font-size:12px;font-weight:700;opacity:.75;margin-top:1
       if (prev && prev.classList.contains("bf-reloj")) return;
       var r = document.createElement("div");
       r.className = "bf-reloj"; r.setAttribute("aria-label","Tiempo restante de la oferta");
-      r.innerHTML = '<span>⏳ LA OFERTA BLACK TERMINA EN</span><b>--:--:--</b>';
+      r.innerHTML = '<div class="bf-termina">LA OFERTA BLACK TERMINA EN</div>' + RELOJ_HTML;
       t.parentNode.insertBefore(r, t);
     });
   }

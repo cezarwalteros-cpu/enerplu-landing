@@ -678,3 +678,7 @@ _sp.run([sys.executable, str(ROOT / "tools" / "meta_neutra.py")], check=True)
 _sp.run([sys.executable, str(ROOT / "tools" / "resultados_v2.py")], check=True)
 _sp.run([sys.executable, str(ROOT / "tools" / "utm_memoria.py")], check=True)
 _sp.run([sys.executable, str(ROOT / "tools" / "black_friday.py")], check=True)
+
+# Espejo del píxel por servidor (cesar 2026-12-01): la etiqueta va primero en el <head> de cada página con píxel.
+import subprocess as _sp, sys as _sys
+_sp.run([_sys.executable, str(pathlib.Path(__file__).resolve().parent / 'tools' / 'meta_espejo.py')], check=False)

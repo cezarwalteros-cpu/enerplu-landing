@@ -5805,7 +5805,7 @@ html.bf-on .bf-txt small{font-size:12px;font-weight:700;opacity:.75;margin-top:1
 .d3-occ{font-size:13.5px;color:#57534e;border-top:1px solid #e5dcc0;padding-top:8px}
 .d3-occ b{color:#111}
 .d3up{margin:2px 0 4px!important;border:2px dashed #16a34a!important;border-radius:14px!important;padding:12px!important;background:#f0fdf4!important;color:#1a1a1a;cursor:pointer;display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start;font:inherit;text-align:left;width:100%}
-.d3up.hid{display:none!important}.d3up.on{border-style:solid!important;background:#dcfce7!important}
+.d3up.hid,.d3sw.hid{display:none!important}.d3sw{display:block;width:100%;margin:0 0 6px;border:1.5px solid #d4af37!important;border-radius:12px;background:#fffbea!important;color:#1a1a1a;font:inherit;font-size:14px;line-height:1.35;text-align:left;padding:10px 12px!important;cursor:pointer}.d3up.on{border-style:solid!important;background:#dcfce7!important}
 .d3up .bx{width:26px;height:26px;border-radius:7px;border:2px solid #16a34a;display:grid;place-items:center;font-weight:900;color:#fff;background:#fff}
 .d3up.on .bx{background:#16a34a}
 .d3up .t{font-weight:900;font-size:15.5px;color:#111;line-height:1.25}
@@ -5819,13 +5819,14 @@ html.bf-on .bf-txt small{font-size:12px;font-weight:700;opacity:.75;margin-top:1
   var R=window.EP_RENDER; if(!R) return;
   var base=R.selector;
   function bumpOn(){var i=document.querySelector('input[name="ep-bump"]');return !!(i&&i.checked);}
-  function up(on){
-    return '<button type="button" class="d3up'+(on?' on':'')+'" data-d3up>'+
-      '<span class="bx">'+(on?'✓':'')+'</span><span>'+
-      '<span class="t">'+(on?'¡Listo! Quedan 4 cajas · 40 tabletas':'Súmale 1 caja más por solo <span>+$39.900</span>')+'</span>'+
-      '<span class="s">Suelta vale <b>$89.900</b>. Aquí te sale a menos de la mitad. Llega en el mismo paquete, sin costo de envío.</span>'+
-      '<span class="r">'+(on?'Total $169.800 · $4.245 por ocasión':'Toca para agregarla · 40 tabletas a $4.245 por ocasión')+'</span>'+
-      '</span></button>';
+  function up(on,pl,hid){
+    var D=pl!=='inicial';
+    var t=D?(on?'¡Listo! Quedan 4 cajas · 40 tabletas':'Súmale 1 caja más por solo <span>+$39.900</span>'):(on?'¡Listo! Quedan 2 cajas · 20 tabletas':'Súmale 1 caja más por solo <span>+$39.900</span>');
+    var sx=D?'Suelta vale <b>$89.900</b>. Aquí te sale a menos de la mitad. Llega en el mismo paquete, sin costo de envío.':'Suelta vale <b>$89.900</b>. Aquí te sale a menos de la mitad. Llega en el mismo paquete.';
+    var r=D?(on?'Total $169.800 · $4.245 por ocasión':'Toca para agregarla · 40 tabletas a $4.245 por ocasión'):(on?'Total $129.800 · $6.490 por ocasión':'Toca para agregarla · 2 cajas por $129.800');
+    var h='<button type="button" class="d3up'+(on?' on':'')+(hid?' hid':'')+'" data-d3up="'+(D?'dominio':'inicial')+'"><span class="bx">'+(on?'✓':'')+'</span><span><span class="t">'+t+'</span><span class="s">'+sx+'</span><span class="r">'+r+'</span></span></button>';
+    if(!D) h+='<button type="button" class="d3sw'+(hid?' hid':'')+'" data-d3sw><b>¿Por solo '+(on?'$100':'$40.000')+' más?</b> Pásate al Dominio Total: <b>3 cajas + spray retardante + Velvet</b> por $129.900 →</button>';
+    return h;
   }
   R.selector=function(cfg,sel){
     sel=sel||cfg.defaultPack;
@@ -5848,21 +5849,23 @@ html.bf-on .bf-txt small{font-size:12px;font-weight:700;opacity:.75;margin-top:1
       '<span class="d3-occ">Te sale a <b>$4.330 por ocasión</b>. En el Básico pagas $8.990.</span>'+
     '</span>';
     html=html.replace(/(<label class="ep-sel-opt eph-card eph-c rec[^"]*" data-pack="dominio">[\s\S]*?<\/span>)(<span class="eph-c-row">[\s\S]*?<\/label>)/,function(m,a,b){
-      return a.replace('eph-c rec','eph-c rec d3')+card+'</label>'+up(bumpOn()).replace('class="d3up','class="d3up'+(on?'':' hid'));
+      return a.replace('eph-c rec','eph-c rec d3')+card+'</label>'+up(bumpOn(),'dominio',!on);
     });
+    html=html.replace(/(<label class="ep-sel-opt eph-card[^"]*" data-pack="inicial">[\s\S]*?<\/label>)/,function(m){return m+up(bumpOn(),'inicial',sel!=='inicial');});
     return html;
   };
   function redo(){var c=window.EP_CONFIG;if(!c)return;document.querySelectorAll('[data-ep-render="selector"]').forEach(function(el){var r=el.querySelector('input[name="ep-pack-order"]:checked');el.innerHTML=R.selector(c,r?r.value:c.defaultPack);});}
-  document.addEventListener('change',function(e){var t=e.target;if(!t||!/^ep-pack-/.test(t.name||''))return;var d=t.value==='dominio';
-    document.querySelectorAll('[data-d3up]').forEach(function(b){b.classList.toggle('hid',!d);});
-    var i=document.querySelector('input[name="ep-bump"]');if(!d&&i&&i.checked){i.click();document.querySelectorAll('[data-d3up]').forEach(function(b){b.outerHTML=up(false).replace('class="d3up','class="d3up hid');});}});
+  document.addEventListener('change',function(e){var t=e.target;if(!t||!/^ep-pack-/.test(t.name||''))return;var v=t.value;
+    document.querySelectorAll('[data-d3up]').forEach(function(b){b.outerHTML=up(bumpOn(),b.getAttribute('data-d3up'),b.getAttribute('data-d3up')!==v).split('<button type="button" class="d3sw')[0];});
+    document.querySelectorAll('[data-d3sw]').forEach(function(b){b.classList.toggle('hid',v!=='inicial');});});
   redo(); document.addEventListener('DOMContentLoaded',redo); window.addEventListener('load',function(){setTimeout(redo,50);});
+  document.addEventListener('click',function(e){var w=e.target.closest&&e.target.closest('[data-d3sw]');if(w){e.preventDefault();var bi=document.querySelector('input[name="ep-bump"]');if(bi&&bi.checked)bi.click();var l=document.querySelector('label[data-pack="dominio"]');if(l){l.click();setTimeout(function(){l.scrollIntoView({block:'start',behavior:'smooth'});},50);}}});
   document.addEventListener('click',function(e){
     var b=e.target.closest&&e.target.closest('[data-d3up]'); if(!b) return;
     e.preventDefault();
     var i=document.querySelector('input[name="ep-bump"]'); if(!i) return;
     i.click();
-    var on=i.checked; b.outerHTML=up(on);
+    var on=i.checked; var pl=b.getAttribute('data-d3up');b.outerHTML=up(on,pl,false).split('<button type="button" class="d3sw')[0];var sw=document.querySelector('[data-d3sw] b');if(sw)sw.textContent='¿Por solo '+(on?'$100':'$40.000')+' más?';
   });
 })();
 </script>

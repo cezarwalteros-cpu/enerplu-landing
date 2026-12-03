@@ -3410,7 +3410,7 @@ window.EP_CONFIG = {
       id: 'dominio',
       name: 'Plan Dominio Total',
       boxes: 3, tablets: 30,
-      price: 129900,
+      price: 134900,
       gifts: ['Spray retardante 30 ml', 'Sobre de lubricante'],
       badge: 'Más vendido',
       shipping: 'Envío gratis',
@@ -5804,7 +5804,7 @@ html.bf-on .bf-txt small{font-size:12px;font-weight:700;opacity:.75;margin-top:1
 .d3-list em{font-style:normal;color:#138a3a;font-weight:800}
 .d3-occ{font-size:13.5px;color:#57534e;border-top:1px solid #e5dcc0;padding-top:8px}
 .d3-occ b{color:#111}
-.d3up{margin:2px 0 4px!important;border:2px dashed #16a34a!important;border-radius:14px!important;padding:12px!important;background:#f0fdf4!important;color:#1a1a1a;cursor:pointer;display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start;font:inherit;text-align:left;width:100%}
+.d3up{align-items:center!important;margin:2px 0 4px!important;border:2px dashed #16a34a!important;border-radius:14px!important;padding:12px!important;background:#f0fdf4!important;color:#1a1a1a;cursor:pointer;display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start;font:inherit;text-align:left;width:100%}
 .d3up.hid,.d3sw.hid{display:none!important}.d3sw{display:block;width:100%;margin:0 0 6px;border:1.5px solid #d4af37!important;border-radius:12px;background:#fffbea!important;color:#1a1a1a;font:inherit;font-size:14px;line-height:1.35;text-align:left;padding:10px 12px!important;cursor:pointer}.d3up.on{border-style:solid!important;background:#dcfce7!important}
 .d3up .bx{width:26px;height:26px;border-radius:7px;border:2px solid #16a34a;display:grid;place-items:center;font-weight:900;color:#fff;background:#fff}
 .d3up.on .bx{background:#16a34a}
@@ -5821,10 +5821,9 @@ html.bf-on .bf-txt small{font-size:12px;font-weight:700;opacity:.75;margin-top:1
   function bumpOn(){var i=document.querySelector('input[name="ep-bump"]');return !!(i&&i.checked);}
   function up(on,pl,hid){
     var D=pl!=='inicial';
-    var t=D?(on?'¡Listo! Quedan 4 cajas · 40 tabletas':'Súmale 1 caja más por solo <span>+$39.900</span>'):(on?'¡Listo! Quedan 2 cajas · 20 tabletas':'Súmale 1 caja más por solo <span>+$39.900</span>');
-    var sx=D?'Suelta vale <b>$89.900</b>. Aquí te sale a menos de la mitad. Llega en el mismo paquete, sin costo de envío.':'Suelta vale <b>$89.900</b>. Aquí te sale a menos de la mitad. Llega en el mismo paquete.';
-    var r=D?(on?'Total $169.800 · $4.245 por ocasión':'Toca para agregarla · 40 tabletas a $4.245 por ocasión'):(on?'Total $129.800 · $6.490 por ocasión':'Toca para agregarla · 2 cajas por $129.800');
-    var h='<button type="button" class="d3up'+(on?' on':'')+(hid?' hid':'')+'" data-d3up="'+(D?'dominio':'inicial')+'"><span class="bx">'+(on?'✓':'')+'</span><span><span class="t">'+t+'</span><span class="s">'+sx+'</span><span class="r">'+r+'</span></span></button>';
+    var t='Agrega 1 caja más por solo <span>+$39.900</span>';
+    var r=on?(D?'4 cajas · Total $174.800':'2 cajas · Total $129.800'):'';
+    var h='<button type="button" class="d3up'+(on?' on':'')+(hid?' hid':'')+'" data-d3up="'+(D?'dominio':'inicial')+'"><span class="bx">'+(on?'✓':'')+'</span><span><span class="t">'+t+'</span>'+(r?'<span class="r">'+r+'</span>':'')+'</span></button>';
     if(false) h+='<button type="button" class="d3sw'+(hid?' hid':'')+'" data-d3sw><b>¿Por solo '+(on?'$100':'$40.000')+' más?</b> Pásate al Dominio Total: <b>3 cajas + spray retardante + Velvet</b> por $129.900 →</button>';
     return h;
   }
@@ -5836,7 +5835,7 @@ html.bf-on .bf-txt small{font-size:12px;font-weight:700;opacity:.75;margin-top:1
       '<span class="d3-top"><img src="/_d3.webp" alt="Plan Dominio Total ENERPLU 3 cajas"><span>'+
         '<span class="d3-name">Plan Dominio Total</span>'+
         '<span class="d3-qty">3 cajas · 30 tabletas</span>'+
-        '<span class="d3-price"><b>$129.900</b><small>pagas al recibir</small></span>'+
+        '<span class="d3-price"><b>$134.900</b><small>pagas al recibir</small></span>'+
       '</span></span>'+
       '<span class="d3-hook">Te llevas 3 cajas por menos de lo que cuestan 2 sueltas ($179.800)</span>'+
       '<ul class="d3-list">'+
@@ -5846,7 +5845,7 @@ html.bf-on .bf-txt small{font-size:12px;font-weight:700;opacity:.75;margin-top:1
         '<li><span>3 guías digitales <em>GRATIS</em></span></li>'+
         '<li><span>Envío gratis y discreto, pagas al recibir</span></li>'+
       '</ul>'+
-      '<span class="d3-occ">Te sale a <b>$4.330 por ocasión</b>. En el Básico pagas $8.990.</span>'+
+      '<span class="d3-occ">Te sale a <b>$4.497 por ocasión</b>. En el Básico pagas $8.990.</span>'+
     '</span>';
     html=html.replace(/(<label class="ep-sel-opt eph-card eph-c rec[^"]*" data-pack="dominio">[\s\S]*?<\/span>)(<span class="eph-c-row">[\s\S]*?<\/label>)/,function(m,a,b){
       return a.replace('eph-c rec','eph-c rec d3')+card+'</label>'+up(bumpOn(),'dominio',!on);

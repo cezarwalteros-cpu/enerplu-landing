@@ -3544,6 +3544,34 @@ window.EP_CONFIG.checkout.mode = 'inline';
 window.EP_CONFIG.checkout.funnelLite = true;
 window.EP_CONFIG.theme = 'negro';
 window.EP_CONFIG.tracking.fireStandardEvents = true;
+/* E-11 · Prueba oferta B (cesar 6-dic-2026). 50/50 por visitante (cookie ep_e11, 30 días) desde el lunes 7-dic 4:00 am Bogotá.
+   A = la página de siempre (3 planes, checkout 'enerplu').
+   B = solo Básico + Dominio Total 3 cajas a $134.900, y en los dos el agregado "1 caja más por +$39.900" (checkout 'enerplu-b').
+   Forzar para mirar: ?ab11=A o ?ab11=B (no se mide). Medición: funnel_events ab_assign {exp:'E11', v} + orders raw_shopify_payload.checkout_slug. */
+(function(){try{
+  var INI=Date.UTC(2026,11,7,9,0,0), q=new URLSearchParams(location.search), f=(q.get('ab11')||'').toUpperCase(), v=null;
+  if(f==='A'||f==='B') v=f;
+  else{
+    if(Date.now()<INI) return;
+    var m=document.cookie.match(/(?:^|; )ep_e11=([AB])/);
+    v=m?m[1]:(Math.random()<0.5?'A':'B');
+    document.cookie='ep_e11='+v+'; Path=/; Max-Age=2592000; SameSite=Lax; Secure';
+    if(q.get('ep_test')!=='1'){var n=0;(function go(){var sid='';try{sid=sessionStorage.getItem('ep_sid')||''}catch(e){}if(!sid){if(n++<20)setTimeout(go,300);return;}
+      var b=JSON.stringify({sid:sid,ev:'ab_assign',page:(location.host+location.pathname).slice(0,300),store:'enerplu',utm_source:q.get('utm_source'),utm_campaign:q.get('utm_campaign'),utm_content:q.get('utm_content'),utm_term:q.get('utm_term'),extra:{exp:'E11',v:v}});
+      var U='https://mqwscbpdozrdiqxofmod.supabase.co/functions/v1/funnel-track';
+      try{if(!(navigator.sendBeacon&&navigator.sendBeacon(U,new Blob([b],{type:'text/plain'}))))fetch(U,{method:'POST',body:b,keepalive:true,headers:{'Content-Type':'text/plain'}})}catch(e){}})();}
+  }
+  window.EP_E11=v;
+  try{window.clarity&&clarity('set','e11',v)}catch(e){}
+  if(v!=='B') return;
+  document.documentElement.classList.add('e11b');
+  var C=window.EP_CONFIG;
+  C.displayOrder=['dominio','inicial'];
+  C.packs=C.packs.filter(function(p){return p.id!=='elite';});
+  C.packs.forEach(function(p){if(p.id==='dominio'){p.boxes=3;p.tablets=30;p.price=134900;}});
+  C.checkout.slug='enerplu-b';
+  C.checkout.bump={price:39900,compare:89900,title:'1 caja más de ENERPLU',contain:true,text:'10 tabletas más por solo $39.900. Llega en el mismo paquete discreto, sin costo de envío.',image:'/img/pro-caja.webp'};
+}catch(e){}})();
 </script>
 <script>
 /* =====================================================================
@@ -5298,9 +5326,9 @@ window.EP_CONFIG.tracking.fireStandardEvents = true;
   var R = window.EP_RENDER;
   if (!R) return;
   var LOOK = {
-    dominio: { tag: "★ El más pedido", rec: true, inc: ["Retardante 30 ml <b>gratis</b>", "Obsequio Velvet <b>gratis</b>"], img: "https://mqwscbpdozrdiqxofmod.supabase.co/storage/v1/render/image/public/product-confirmation-images/Plan%20Dominio%20Total%20Enerplu.png?width=192&height=192&resize=contain&quality=80" },
+    dominio: { tag: "★ El más pedido", rec: true, inc: ["Retardante 30 ml <b>gratis</b>", "Obsequio Velvet <b>gratis</b>"], img: window.EP_E11 === "B" ? "/_d3.webp" : "https://mqwscbpdozrdiqxofmod.supabase.co/storage/v1/render/image/public/product-confirmation-images/Plan%20Dominio%20Total%20Enerplu.png?width=192&height=192&resize=contain&quality=80" },
     elite:   { tag: "Máximo ahorro", inc: ["Retardante 30 ml <b>gratis</b>", "Obsequio Velvet <b>gratis</b>"], img: "https://mqwscbpdozrdiqxofmod.supabase.co/storage/v1/render/image/public/product-confirmation-images/Plan%20Elite_%20Maximo%20Ahorro.png?width=192&height=192&resize=contain&quality=80" },
-    inicial: { tag: "Para probar", inc: [], basic: true, img: "https://mqwscbpdozrdiqxofmod.supabase.co/storage/v1/render/image/public/product-confirmation-images/Plan%20Basico%20Enerplu.png?width=192&height=192&resize=contain&quality=80" }
+    inicial: { tag: window.EP_E11 === "B" ? undefined : "Para probar", inc: [], basic: true, img: "https://mqwscbpdozrdiqxofmod.supabase.co/storage/v1/render/image/public/product-confirmation-images/Plan%20Basico%20Enerplu.png?width=192&height=192&resize=contain&quality=80" }
   };
   /* E-06 · Oferta A (cesar 2026-11-12): mismos planes y precios, sin tachados ni %, precio por tableta,
      una línea con lo que incluye cada plan. Solo en /oferta-a (window.EP_OFERTA_A). */
@@ -5793,5 +5821,90 @@ html.bf-on .bf-txt small{font-size:12px;font-weight:700;opacity:.75;margin-top:1
 })();
 </script>
 <!-- BF:FIN -->
+<!--E11--><style>
+html.e11b [data-ep-render="bump"]{display:none!important}
+.ep-root .eph-list .eph-card.d3 .eph-c-row{display:none}
+.d3x{display:grid;gap:10px;color:#1a1a1a}.d3x>span,.d3-top>span>span,.d3up>span>span{display:block}
+.d3x>.d3-top{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:center}
+.d3-top img{width:96px;height:96px;object-fit:cover;border-radius:12px;display:block}
+.d3-name{font-weight:900;font-size:19px;line-height:1.15;color:#111;letter-spacing:-.01em}
+.d3-qty{font-size:14px;color:#8a6d12;font-weight:700;margin-top:2px}
+.d3-price{display:flex;align-items:baseline;gap:8px;margin-top:6px;flex-wrap:wrap}
+.d3-price b{font-size:28px;font-weight:900;color:#138a3a;line-height:1}
+.d3-price small{font-size:13px;color:#57534e}
+.d3-hook{background:#d4af37;color:#111;border-radius:10px;padding:8px 10px;font-weight:800;font-size:14.5px;line-height:1.3;text-align:center}
+.d3-list{list-style:none;margin:0;padding:0;display:grid;gap:5px;font-size:14.5px;color:#222}
+.d3-list li{display:flex;gap:8px;align-items:flex-start}
+.d3-list li::before{content:"✓";color:#138a3a;font-weight:900;flex:0 0 auto}
+.d3-list em{font-style:normal;color:#138a3a;font-weight:800}
+.d3-occ{font-size:13.5px;color:#57534e;border-top:1px solid #e5dcc0;padding-top:8px}
+.d3-occ b{color:#111}
+.d3up{align-items:center!important;margin:2px 0 4px!important;border:2px dashed #16a34a!important;border-radius:14px!important;padding:12px!important;background:#f0fdf4!important;color:#1a1a1a;cursor:pointer;display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start;font:inherit;text-align:left;width:100%}
+.d3up.hid,.d3sw.hid{display:none!important}.d3sw{display:block;width:100%;margin:0 0 6px;border:1.5px solid #d4af37!important;border-radius:12px;background:#fffbea!important;color:#1a1a1a;font:inherit;font-size:14px;line-height:1.35;text-align:left;padding:10px 12px!important;cursor:pointer}.d3up.on{border-style:solid!important;background:#dcfce7!important}
+.d3up .bx{width:26px;height:26px;border-radius:7px;border:2px solid #16a34a;display:grid;place-items:center;font-weight:900;color:#fff;background:#fff}
+.d3up.on .bx{background:#16a34a}
+.d3up .t{font-weight:900;font-size:15.5px;color:#111;line-height:1.25}
+.d3up .t span{color:#138a3a}
+.d3up .s{font-size:13.5px;color:#44403c;margin-top:3px;line-height:1.35}
+.d3up .s b{color:#111}
+.d3up .r{font-size:13px;margin-top:6px;color:#138a3a;font-weight:800}
+</style>
+<script>
+(function(){
+  if(window.EP_E11!=='B') return;
+  var R=window.EP_RENDER; if(!R) return;
+  function tit(){var t=document.getElementById('eph-title');if(t)t.textContent='Tenemos 2 ofertas disponibles hoy';}
+  tit(); document.addEventListener('DOMContentLoaded',tit);
+  var base=R.selector;
+  function bumpOn(){var i=document.querySelector('input[name="ep-bump"]');return !!(i&&i.checked);}
+  function up(on,pl,hid){
+    var D=pl!=='inicial';
+    var t='Agrega 1 caja más por solo <span>+$39.900</span>';
+    var r=on?(D?'4 cajas · Total $174.800':'2 cajas · Total $129.800'):'';
+    var h='<button type="button" class="d3up'+(on?' on':'')+(hid?' hid':'')+'" data-d3up="'+(D?'dominio':'inicial')+'"><span class="bx">'+(on?'✓':'')+'</span><span><span class="t">'+t+'</span>'+(r?'<span class="r">'+r+'</span>':'')+'</span></button>';
+    if(false) h+='<button type="button" class="d3sw'+(hid?' hid':'')+'" data-d3sw><b>¿Por solo '+(on?'$100':'$40.000')+' más?</b> Pásate al Dominio Total: <b>3 cajas + spray retardante + Velvet</b> por $129.900 →</button>';
+    return h;
+  }
+  R.selector=function(cfg,sel){
+    sel=sel||cfg.defaultPack;
+    var html=base(cfg,sel);
+    var on=sel==='dominio';
+    var card='<span class="d3x">'+
+      '<span class="d3-top"><img src="/_d3.webp" alt="Plan Dominio Total ENERPLU 3 cajas"><span>'+
+        '<span class="d3-name">Plan Dominio Total</span>'+
+        '<span class="d3-qty">3 cajas · 30 tabletas</span>'+
+        '<span class="d3-price"><b>$134.900</b><small>pagas al recibir</small></span>'+
+      '</span></span>'+
+      '<span class="d3-hook">Te llevas 3 cajas por menos de lo que cuestan 2 sueltas ($179.800)</span>'+
+      '<ul class="d3-list">'+
+        '<li><span>30 tabletas: para 30 encuentros</span></li>'+
+        '<li><span>Spray retardante 30 ml <em>GRATIS</em></span></li>'+
+        '<li><span>Obsequio Velvet <em>GRATIS</em></span></li>'+
+        '<li><span>3 guías digitales <em>GRATIS</em></span></li>'+
+        '<li><span>Envío gratis y discreto, pagas al recibir</span></li>'+
+      '</ul>'+
+      '<span class="d3-occ">Te sale a <b>$4.497 por ocasión</b>. En el Básico pagas $8.990.</span>'+
+    '</span>';
+    html=html.replace(/(<label class="ep-sel-opt eph-card eph-c rec[^"]*" data-pack="dominio">[\s\S]*?<\/span>)(<span class="eph-c-row">[\s\S]*?<\/label>)/,function(m,a,b){
+      return a.replace('eph-c rec','eph-c rec d3')+card+'</label>'+up(bumpOn(),'dominio',!on);
+    });
+    html=html.replace(/(<label class="ep-sel-opt eph-card[^"]*" data-pack="inicial">[\s\S]*?<\/label>)/,function(m){return m+up(bumpOn(),'inicial',sel!=='inicial');});
+    return html;
+  };
+  function redo(){var c=window.EP_CONFIG;if(!c)return;document.querySelectorAll('[data-ep-render="selector"]').forEach(function(el){var r=el.querySelector('input[name="ep-pack-order"]:checked');el.innerHTML=R.selector(c,r?r.value:c.defaultPack);});}
+  document.addEventListener('change',function(e){var t=e.target;if(!t||!/^ep-pack-/.test(t.name||''))return;var v=t.value;
+    document.querySelectorAll('[data-d3up]').forEach(function(b){b.outerHTML=up(bumpOn(),b.getAttribute('data-d3up'),b.getAttribute('data-d3up')!==v).split('<button type="button" class="d3sw')[0];});
+    document.querySelectorAll('[data-d3sw]').forEach(function(b){b.classList.toggle('hid',v!=='inicial');});});
+  redo(); document.addEventListener('DOMContentLoaded',redo); window.addEventListener('load',function(){setTimeout(redo,50);});
+  document.addEventListener('click',function(e){var w=e.target.closest&&e.target.closest('[data-d3sw]');if(w){e.preventDefault();var bi=document.querySelector('input[name="ep-bump"]');if(bi&&bi.checked)bi.click();var l=document.querySelector('label[data-pack="dominio"]');if(l){l.click();setTimeout(function(){l.scrollIntoView({block:'start',behavior:'smooth'});},50);}}});
+  document.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('[data-d3up]'); if(!b) return;
+    e.preventDefault();
+    var i=document.querySelector('input[name="ep-bump"]'); if(!i) return;
+    i.click();
+    var on=i.checked; var pl=b.getAttribute('data-d3up');b.outerHTML=up(on,pl,false).split('<button type="button" class="d3sw')[0];var sw=document.querySelector('[data-d3sw] b');if(sw)sw.textContent='¿Por solo '+(on?'$100':'$40.000')+' más?';
+  });
+})();
+</script><!--/E11-->
 </body>
 </html>

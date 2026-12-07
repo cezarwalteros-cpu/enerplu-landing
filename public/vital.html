@@ -3525,7 +3525,7 @@ window.EP_CONFIG.tracking.fireStandardEvents = true;
   var INI=Date.UTC(2026,11,7,9,0,0), q=new URLSearchParams(location.search), f=(q.get('ab11')||((location.hash.match(/ab11=([AB])/i)||[])[1])||(/^\/vistab\/?$/.test(location.pathname)?'B':'')||'').toUpperCase(), v=null;
   if(f==='A'||f==='B') v=f;
   else{
-    if(Date.now()<INI) return;
+    if(true||Date.now()<INI) return; // PAUSA E11 (cesar 7-dic 6:45 pm): todos ven A, sin contar. Reanudar: quitar "true||".
     var m=document.cookie.match(/(?:^|; )ep_e11=([AB])/);
     v=m?m[1]:(Math.random()<0.5?'A':'B');
     document.cookie='ep_e11='+v+'; Path=/; Max-Age=2592000; SameSite=Lax; Secure';

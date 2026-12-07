@@ -3549,7 +3549,7 @@ window.EP_CONFIG.tracking.fireStandardEvents = true;
    B = solo Básico + Dominio Total 3 cajas a $134.900, y en los dos el agregado "1 caja más por +$39.900" (checkout 'enerplu-b').
    Forzar para mirar: ?ab11=A o ?ab11=B (no se mide). Medición: funnel_events ab_assign {exp:'E11', v} + orders raw_shopify_payload.checkout_slug. */
 (function(){try{
-  var INI=Date.UTC(2026,11,7,9,0,0), q=new URLSearchParams(location.search), f=(q.get('ab11')||((location.hash.match(/ab11=([AB])/i)||[])[1])||'').toUpperCase(), v=null;
+  var INI=Date.UTC(2026,11,7,9,0,0), q=new URLSearchParams(location.search), f=(q.get('ab11')||((location.hash.match(/ab11=([AB])/i)||[])[1])||(/^\/vistab\/?$/.test(location.pathname)?'B':'')||'').toUpperCase(), v=null;
   if(f==='A'||f==='B') v=f;
   else{
     if(Date.now()<INI) return;

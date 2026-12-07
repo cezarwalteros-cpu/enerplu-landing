@@ -144,6 +144,10 @@
       "destination": "/siempre"
     },
     {
+      "source": "/vistab",
+      "destination": "/siempre"
+    },
+    {
       "source": "/products/:p*",
       "has": [
         {

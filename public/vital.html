@@ -5919,17 +5919,17 @@ html.e11b [data-ep-render="bump"]{display:none!important}
 .nvpop[hidden]{display:none!important}
 .nvbox{position:relative;width:100%;max-width:390px;border-radius:20px;overflow:hidden;background:#062e1d;border:3px solid #f5c542;text-align:center;color:#fff;font-family:Inter,system-ui,sans-serif;box-shadow:0 24px 60px rgba(0,0,0,.6);animation:nvin .45s cubic-bezier(.2,1.3,.4,1)}
 @keyframes nvin{from{transform:scale(.7) translateY(30px);opacity:0}}
-.nvbox img{display:block;width:100%!important;height:auto!important;max-height:42vh;aspect-ratio:4/3;object-fit:cover;object-position:50% 20%}
+.nvbox img{display:block;width:100%!important;height:auto!important;max-height:50vh;aspect-ratio:4/3;object-fit:cover;object-position:50% 15%}
 .nvbox{max-height:calc(100vh - 32px);overflow:auto}
 .nvx{position:absolute;top:8px;right:8px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:22px;line-height:1;cursor:pointer}
 .nvin{padding:0 18px 20px;margin-top:-34px;position:relative}
 .nvk{display:inline-block;background:#c41226;color:#fff;font-weight:800;font-size:12px;padding:5px 12px;border-radius:99px;border:2px solid #f5c542;letter-spacing:.02em}
-.nvbox h2{font-weight:900;font-size:clamp(28px,8.5vw,36px);line-height:1;margin:12px 0 8px;text-transform:uppercase;color:#fff;letter-spacing:-.01em}
-.nvbox h2 em{font-style:normal;color:#f5c542}
-.nvbox p{margin:0;font-size:15.5px;line-height:1.4;color:#f3efe6}
-.nvchk{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:10px 0 14px;font-size:14px;font-weight:700}
-.nvchk span::before{content:"\2713  ";color:#f5c542}
-.nvgo{display:block;width:100%;border:0;border-radius:14px;background:#16a34a;color:#fff;font:900 18px Inter,system-ui,sans-serif;padding:17px 10px;box-shadow:0 5px 0 #0d6e31;cursor:pointer;text-transform:uppercase;animation:nvpulse 1.6s ease-in-out infinite}
+.nvbox h2{font-weight:900;font-size:clamp(28px,8.6vw,38px);line-height:1.02;margin:14px 0 10px;text-transform:uppercase;color:#fff;letter-spacing:-.02em;text-shadow:0 2px 0 rgba(0,0,0,.35)}
+.nvbox h2 em{font-style:normal;color:#ffd21f;display:block}
+.nvbox p{margin:0;font-size:16.5px;line-height:1.4;color:#f3efe6}
+.nvchk{display:flex;justify-content:center;gap:4px 14px;flex-wrap:wrap;margin:12px 0 16px;font-size:15px;font-weight:800}
+.nvchk span::before{content:"\2713  ";color:#ffd21f;font-weight:900}
+.nvgo{display:block;width:100%;border:0;border-radius:16px;background:linear-gradient(180deg,#22c55e,#15a046);color:#fff;font:900 18px Inter,system-ui,sans-serif;padding:17px 10px;box-shadow:0 5px 0 #0d6e31;cursor:pointer;text-transform:uppercase;animation:nvpulse 1.6s ease-in-out infinite}
 @keyframes nvpulse{50%{transform:scale(1.04)}}
 @media(prefers-reduced-motion:reduce){.nvbox,.nvgo{animation:none}}
 </style>
@@ -5966,7 +5966,7 @@ html.e11b [data-ep-render="bump"]{display:none!important}
   if(!seen) setTimeout(function(){
     if(document.querySelector('.ep-modal.is-open,[data-ep-form].is-open'))return;
     var w=document.createElement('div');w.className='nvpop';w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');
-    w.innerHTML='<div class="nvbox"><button type="button" class="nvx" aria-label="Cerrar">&times;</button><img src="/img/navidad-santa.webp" alt="Papá Noel con ENERPLU" width="800" height="600"><div class="nvin"><span class="nvk">SOLO HASTA EL 26 DE DICIEMBRE</span><h2>¡Adelantamos la <em>Navidad!</em></h2><p>El suplemento masculino más vendido del último año, ahora con precio de Navidad.</p><div class="nvchk"><span>100% natural</span><span>Pago al recibir</span><span>Envío gratis</span></div><button type="button" class="nvgo">Mira la oferta navideña</button></div></div>';
+    w.innerHTML='<div class="nvbox"><button type="button" class="nvx" aria-label="Cerrar">&times;</button><img src="/img/navidad-santa.webp" alt="Papá Noel trajo más por menos con ENERPLU" width="800" height="600"><div class="nvin"><span class="nvk">SOLO HASTA EL 26 DE DICIEMBRE</span><h2>¡Papá Noel trajo <em>más por menos!</em></h2><p>El suplemento masculino más vendido del último año, ahora con precio de Navidad.</p><div class="nvchk"><span>100% natural</span><span>Pago al recibir</span><span>Envío gratis</span></div><button type="button" class="nvgo">Mira la oferta navideña</button></div></div>';
     document.body.appendChild(w);try{sessionStorage.setItem('ep_nvpop','1');}catch(e){}
     ev('popup_view',{v:'navidad'});
     function close(how){w.hidden=true;ev('popup_close',{v:'navidad',how:how});}

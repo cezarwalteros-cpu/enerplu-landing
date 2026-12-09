@@ -3517,6 +3517,16 @@ window.EP_CONFIG.checkout.mode = 'inline';
 window.EP_CONFIG.checkout.funnelLite = true;
 window.EP_CONFIG.theme = 'negro';
 window.EP_CONFIG.tracking.fireStandardEvents = true;
+/* NAVIDAD (cesar 9-dic-2026): oferta para TODOS hasta el 26-dic 11:59 pm Bogotá. Reutiliza la vista B de E11.
+   1 caja $94.900 · 3 cajas $134.900 · caja extra $34.900 (checkout 'enerplu-navidad').
+   Se apaga sola el 27-dic 00:00 Bogotá (vuelve la página de siempre). Forzar: ?nav=1 · apagar: ?nav=0 */
+(function(){try{
+  var q=new URLSearchParams(location.search), FIN=Date.UTC(2026,11,27,5,0,0), f=q.get('nav');
+  var on=f==='1'||(f!=='0'&&Date.now()<FIN);
+  if(!on) return;
+  window.EP_NAV={fin:FIN};
+  document.documentElement.classList.add('ep-nav');
+}catch(e){}})();
 /* E-11 · Prueba oferta B (cesar 6-dic-2026). 50/50 por visitante (cookie ep_e11, 30 días) desde el lunes 7-dic 4:00 am Bogotá.
    A = la página de siempre (3 planes, checkout 'enerplu').
    B = solo Básico + Dominio Total 3 cajas a $134.900, y en los dos el agregado "1 caja más por +$39.900" (checkout 'enerplu-b').
@@ -3525,14 +3535,14 @@ window.EP_CONFIG.tracking.fireStandardEvents = true;
   var INI=Date.UTC(2026,11,7,9,0,0), q=new URLSearchParams(location.search), f=(q.get('ab11')||((location.hash.match(/ab11=([AB])/i)||[])[1])||(/^\/vistab\/?$/.test(location.pathname)?'B':'')||'').toUpperCase(), v=null;
   if(f==='A'||f==='B') v=f;
   else{
-    if(true||Date.now()<INI) return; // PAUSA E11 (cesar 7-dic 6:45 pm): todos ven A, sin contar. Reanudar: quitar "true||".
-    var m=document.cookie.match(/(?:^|; )ep_e11=([AB])/);
+    if(window.EP_NAV){v='B';}else if(true||Date.now()<INI) return; // PAUSA E11 (cesar 7-dic 6:45 pm): todos ven A, sin contar. Reanudar: quitar "true||".
+    if(!window.EP_NAV){var m=document.cookie.match(/(?:^|; )ep_e11=([AB])/);
     v=m?m[1]:(Math.random()<0.5?'A':'B');
     document.cookie='ep_e11='+v+'; Path=/; Max-Age=2592000; SameSite=Lax; Secure';
     if(q.get('ep_test')!=='1'){var n=0;(function go(){var sid='';try{sid=sessionStorage.getItem('ep_sid')||''}catch(e){}if(!sid){if(n++<20)setTimeout(go,300);return;}
       var b=JSON.stringify({sid:sid,ev:'ab_assign',page:(location.host+location.pathname).slice(0,300),store:'enerplu',utm_source:q.get('utm_source'),utm_campaign:q.get('utm_campaign'),utm_content:q.get('utm_content'),utm_term:q.get('utm_term'),extra:{exp:'E11',v:v}});
       var U='https://mqwscbpdozrdiqxofmod.supabase.co/functions/v1/funnel-track';
-      try{if(!(navigator.sendBeacon&&navigator.sendBeacon(U,new Blob([b],{type:'text/plain'}))))fetch(U,{method:'POST',body:b,keepalive:true,headers:{'Content-Type':'text/plain'}})}catch(e){}})();}
+      try{if(!(navigator.sendBeacon&&navigator.sendBeacon(U,new Blob([b],{type:'text/plain'}))))fetch(U,{method:'POST',body:b,keepalive:true,headers:{'Content-Type':'text/plain'}})}catch(e){}})();}}
   }
   window.EP_E11=v;
   try{window.clarity&&clarity('set','e11',v)}catch(e){}
@@ -3543,6 +3553,7 @@ window.EP_CONFIG.tracking.fireStandardEvents = true;
   C.packs=C.packs.filter(function(p){return p.id!=='elite';});
   C.packs.forEach(function(p){if(p.id==='dominio'){p.boxes=3;p.tablets=30;p.price=134900;}});
   C.checkout.slug='enerplu-b';
+  if(window.EP_NAV){C.singleBoxPrice=94900;C.packs.forEach(function(p){if(p.id==='inicial')p.price=94900;});C.checkout.slug='enerplu-navidad';C.checkout.bump={price:34900,compare:94900,title:'1 caja más de ENERPLU',contain:true,text:'10 tabletas más por solo $34.900. Llega en el mismo paquete discreto, sin costo de envío.',image:'/img/pro-caja.webp'};return;}
   C.checkout.bump={price:39900,compare:89900,title:'1 caja más de ENERPLU',contain:true,text:'10 tabletas más por solo $39.900. Llega en el mismo paquete discreto, sin costo de envío.',image:'/img/pro-caja.webp'};
 }catch(e){}})();
 </script>
@@ -5890,5 +5901,84 @@ html.e11b [data-ep-render="bump"]{display:none!important}
   });
 })();
 </script><!--/E11-->
+<!--NAVIDAD--><style>
+.nvbar{background:#0d5c3a;color:#fff;text-align:center;font:800 14px/1.3 Inter,system-ui,sans-serif;padding:9px 12px 10px;border-bottom:3px solid #f5c542}
+.nvbar b{color:#f5c542}
+.nvcd{display:flex;justify-content:center;gap:6px;margin-top:6px}
+.nvcd span{background:#062e1d;border:1px solid #c8931a;border-radius:6px;padding:2px 7px;font:800 15px Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;min-width:44px;color:#fff}
+.nvcd small{display:block;font-size:10px;font-weight:600;opacity:.8}
+.d3x>.nvvs,.nvvs{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center;text-align:center}
+.nvvs>span{display:block;border-radius:10px;padding:7px 6px;line-height:1.15}
+.nvvs small{display:block;font-size:11px;font-weight:700;text-transform:uppercase}
+.nvvs .o{background:#eee5d8;color:#7d6e66}
+.nvvs .o s{display:block;font-weight:900;font-size:18px;text-decoration-color:#c41226;text-decoration-thickness:3px}
+.nvvs .n{background:#0d5c3a;color:#fff;border:2px solid #f5c542}
+.nvvs .n b{display:block;font-weight:900;font-size:20px;color:#f5c542}
+.nvvs .a{color:#c41226;font-weight:900;font-size:20px}
+html.ep-nav .eph-card.d3{position:relative;overflow:visible!important}
+.nvhat{position:absolute;top:-56px;right:-10px;width:86px;height:84px;background:url(/img/navidad-gorro.webp) center/contain no-repeat;transform:scaleX(-1) rotate(-14deg);pointer-events:none;z-index:4;filter:drop-shadow(0 4px 4px rgba(0,0,0,.35))}
+.nvpop{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;padding:16px;background:rgba(10,2,4,.74)}
+.nvpop[hidden]{display:none!important}
+.nvbox{position:relative;width:100%;max-width:390px;border-radius:20px;overflow:hidden;background:#062e1d;border:3px solid #f5c542;text-align:center;color:#fff;font-family:Inter,system-ui,sans-serif;box-shadow:0 24px 60px rgba(0,0,0,.6);animation:nvin .45s cubic-bezier(.2,1.3,.4,1)}
+@keyframes nvin{from{transform:scale(.7) translateY(30px);opacity:0}}
+.nvbox img{display:block;width:100%!important;height:auto!important;max-height:50vh;aspect-ratio:4/3;object-fit:cover;object-position:50% 15%}
+.nvbox{max-height:calc(100vh - 32px);overflow:auto}
+.nvx{position:absolute;top:8px;right:8px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:22px;line-height:1;cursor:pointer}
+.nvin{padding:0 18px 20px;margin-top:-34px;position:relative}
+.nvk{display:inline-block;background:#c41226;color:#fff;font-weight:800;font-size:12px;padding:5px 12px;border-radius:99px;border:2px solid #f5c542;letter-spacing:.02em}
+.nvbox h2{font-weight:900;font-size:clamp(28px,8.6vw,38px);line-height:1.02;margin:14px 0 10px;text-transform:uppercase;color:#fff;letter-spacing:-.02em;text-shadow:0 2px 0 rgba(0,0,0,.35)}
+.nvbox h2 em{font-style:normal;color:#ffd21f;display:block}
+.nvbox p{margin:0;font-size:16.5px;line-height:1.4;color:#f3efe6}
+.nvchk{display:flex;justify-content:center;gap:4px 14px;flex-wrap:wrap;margin:12px 0 16px;font-size:15px;font-weight:800}
+.nvchk span::before{content:"\2713  ";color:#ffd21f;font-weight:900}
+.nvgo{display:block;width:100%;border:0;border-radius:16px;background:linear-gradient(180deg,#22c55e,#15a046);color:#fff;font:900 18px Inter,system-ui,sans-serif;padding:17px 10px;box-shadow:0 5px 0 #0d6e31;cursor:pointer;text-transform:uppercase;animation:nvpulse 1.6s ease-in-out infinite}
+@keyframes nvpulse{50%{transform:scale(1.04)}}
+@media(prefers-reduced-motion:reduce){.nvbox,.nvgo{animation:none}}
+</style>
+<script>
+(function(){
+  var N=window.EP_NAV; if(!N) return;
+  var pad=function(n){return String(n).padStart(2,'0');};
+  /* 1. Franja de Navidad arriba con cuenta regresiva real al 26-dic 11:59 pm */
+  var bar=document.createElement('div'); bar.className='nvbar';
+  bar.innerHTML='<b>OFERTA DE NAVIDAD</b> · válida hasta el 26 de diciembre<div class="nvcd"><span data-k="d">--<small>días</small></span><span data-k="h">--<small>horas</small></span><span data-k="m">--<small>min</small></span><span data-k="s">--<small>seg</small></span></div>';
+  function tick(){var r=Math.max(0,N.fin-Date.now())/1000,d=Math.floor(r/86400);r-=d*86400;var h=Math.floor(r/3600);r-=h*3600;var m=Math.floor(r/60),s=Math.floor(r-m*60);
+    var o={d:d,h:h,m:m,s:s};bar.querySelectorAll('[data-k]').forEach(function(e){e.firstChild.nodeValue=pad(o[e.getAttribute('data-k')]);});}
+  function put(){if(!document.body||bar.parentNode)return;document.body.insertBefore(bar,document.body.firstChild);tick();setInterval(tick,1000);}
+  if(document.body)put();else document.addEventListener('DOMContentLoaded',put);
+  /* 2. Textos de la oferta */
+  var R=window.EP_RENDER;
+  function txt(){document.querySelectorAll('.eph-card.d3').forEach(function(c){if(!c.querySelector('.nvhat')){var s=document.createElement('span');s.className='nvhat';s.setAttribute('aria-hidden','true');c.appendChild(s);}});var t=document.getElementById('eph-title');if(t)t.textContent='Oferta de Navidad: solo hasta el 26 de diciembre';
+    document.querySelectorAll('.d3-hook').forEach(function(h){if(h.getAttribute('data-nv'))return;h.setAttribute('data-nv','1');h.className='nvvs';
+      h.innerHTML='<span class="o"><small>Antes</small><s>2 cajas</s>$129.900</span><span class="a">&#10140;</span><span class="n"><small>Navidad</small><b>3 cajas</b>$134.900</span>';
+      var p=document.createElement('span');p.className='d3-hook';p.setAttribute('data-nv','1');p.textContent='Te llevas 1 caja más por solo $5.000';h.parentNode.insertBefore(p,h.nextSibling);});
+    document.querySelectorAll('.d3up .t').forEach(function(t){if(/39\.900/.test(t.innerHTML))t.innerHTML='Agrega 1 caja más por solo <span>+$34.900</span>';});
+    document.querySelectorAll('.d3up .r').forEach(function(r){r.textContent=r.textContent.replace('$174.800','$169.800');});
+    document.querySelectorAll('.d3-occ').forEach(function(o){o.innerHTML=o.innerHTML.replace('$8.990','$9.490');});}
+  if(R&&R.selector){var b0=R.selector;R.selector=function(c,s){var h=b0(c,s);setTimeout(txt,0);return h;};}
+  document.addEventListener('click',function(){setTimeout(txt,0);},true);
+  document.addEventListener('change',function(){setTimeout(txt,0);},true);
+  document.addEventListener('DOMContentLoaded',txt); window.addEventListener('load',function(){setTimeout(txt,120);});
+  /* 3. Popup a los 5 segundos, una vez por visita */
+  var seen=false;try{seen=sessionStorage.getItem('ep_nvpop')==='1';}catch(e){}
+  if(new URLSearchParams(location.search).get('nav')==='1')seen=false;
+  function ev(name,extra){try{var sid='';try{sid=sessionStorage.getItem('ep_sid')||''}catch(e){}var q=new URLSearchParams(location.search);if(!sid||q.get('ep_test')==='1')return;
+    var b=JSON.stringify({sid:sid,ev:name,page:(location.host+location.pathname).slice(0,300),store:'enerplu',utm_source:q.get('utm_source'),utm_campaign:q.get('utm_campaign'),utm_content:q.get('utm_content'),utm_term:q.get('utm_term'),extra:extra||{}});
+    var U='https://mqwscbpdozrdiqxofmod.supabase.co/functions/v1/funnel-track';if(!(navigator.sendBeacon&&navigator.sendBeacon(U,new Blob([b],{type:'text/plain'}))))fetch(U,{method:'POST',body:b,keepalive:true,headers:{'Content-Type':'text/plain'}});}catch(e){}}
+  if(!seen) setTimeout(function(){
+    if(document.querySelector('.ep-modal.is-open,[data-ep-form].is-open'))return;
+    var w=document.createElement('div');w.className='nvpop';w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');
+    w.innerHTML='<div class="nvbox"><button type="button" class="nvx" aria-label="Cerrar">&times;</button><img src="/img/navidad-santa.webp" alt="Papá Noel trajo más por menos con ENERPLU" width="800" height="600"><div class="nvin"><span class="nvk">SOLO HASTA EL 26 DE DICIEMBRE</span><h2>¡Papá Noel trajo <em>más por menos!</em></h2><p>El suplemento masculino más vendido del último año, ahora con precio de Navidad.</p><div class="nvchk"><span>100% natural</span><span>Pago al recibir</span><span>Envío gratis</span></div><button type="button" class="nvgo">Mira la oferta navideña</button></div></div>';
+    document.body.appendChild(w);try{sessionStorage.setItem('ep_nvpop','1');}catch(e){}
+    ev('popup_view',{v:'navidad'});
+    function close(how){w.hidden=true;ev('popup_close',{v:'navidad',how:how});}
+    w.querySelector('.nvx').addEventListener('click',function(){close('x');});
+    w.addEventListener('click',function(e){if(e.target===w)close('fondo');});
+    w.querySelector('.nvgo').addEventListener('click',function(){w.hidden=true;ev('popup_accept',{v:'navidad'});
+      var t=document.getElementById('eph-title')||document.querySelector('[data-ep-render="selector"]');if(t)t.scrollIntoView({behavior:'smooth',block:'start'});});
+  },5000);
+  try{window.clarity&&clarity('set','navidad','1')}catch(e){}
+})();
+</script><!--/NAVIDAD-->
 </body>
 </html>

@@ -5931,6 +5931,8 @@ html.e11b [data-ep-render="bump"]{display:none!important}
 .nvvs .n{background:#0d5c3a;color:#fff;border:2px solid #f5c542}
 .nvvs .n b{display:block;font-weight:900;font-size:20px;color:#f5c542}
 .nvvs .a{color:#c41226;font-weight:900;font-size:20px}
+html.ep-nav .eph-card.d3{position:relative;overflow:visible!important}
+.nvhat{position:absolute;top:-56px;right:-10px;width:86px;height:84px;background:url(/img/navidad-gorro.webp) center/contain no-repeat;transform:scaleX(-1) rotate(-14deg);pointer-events:none;z-index:4;filter:drop-shadow(0 4px 4px rgba(0,0,0,.35))}
 .nvpop{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;padding:16px;background:rgba(10,2,4,.74)}
 .nvpop[hidden]{display:none!important}
 .nvbox{position:relative;width:100%;max-width:390px;border-radius:20px;overflow:hidden;background:#062e1d;border:3px solid #f5c542;text-align:center;color:#fff;font-family:Inter,system-ui,sans-serif;box-shadow:0 24px 60px rgba(0,0,0,.6);animation:nvin .45s cubic-bezier(.2,1.3,.4,1)}
@@ -5962,7 +5964,7 @@ html.e11b [data-ep-render="bump"]{display:none!important}
   if(document.body)put();else document.addEventListener('DOMContentLoaded',put);
   /* 2. Textos de la oferta */
   var R=window.EP_RENDER;
-  function txt(){var t=document.getElementById('eph-title');if(t)t.textContent='Oferta de Navidad: solo hasta el 26 de diciembre';
+  function txt(){document.querySelectorAll('.eph-card.d3').forEach(function(c){if(!c.querySelector('.nvhat')){var s=document.createElement('span');s.className='nvhat';s.setAttribute('aria-hidden','true');c.appendChild(s);}});var t=document.getElementById('eph-title');if(t)t.textContent='Oferta de Navidad: solo hasta el 26 de diciembre';
     document.querySelectorAll('.d3-hook').forEach(function(h){if(h.getAttribute('data-nv'))return;h.setAttribute('data-nv','1');h.className='nvvs';
       h.innerHTML='<span class="o"><small>Antes</small><s>2 cajas</s>$129.900</span><span class="a">&#10140;</span><span class="n"><small>Navidad</small><b>3 cajas</b>$134.900</span>';
       var p=document.createElement('span');p.className='d3-hook';p.setAttribute('data-nv','1');p.textContent='Te llevas 1 caja más por solo $5.000';h.parentNode.insertBefore(p,h.nextSibling);});

@@ -3548,8 +3548,8 @@ window.EP_CONFIG.tracking.fireStandardEvents = true;
    1 caja $94.900 · 3 cajas $134.900 · caja extra $34.900 (checkout 'enerplu-navidad').
    Se apaga sola el 27-dic 00:00 Bogotá (vuelve la página de siempre). Forzar: ?nav=1 · apagar: ?nav=0 */
 (function(){try{
-  var q=new URLSearchParams(location.search), FIN=Date.UTC(2026,11,27,5,0,0), f=q.get('nav');
-  var on=f==='1'||(f!=='0'&&Date.now()<FIN);
+  var q=new URLSearchParams(location.search), INI=Date.UTC(2026,11,15,9,0,0), FIN=Date.UTC(2026,11,27,5,0,0), f=q.get('nav');
+  var on=f==='1'||(f!=='0'&&Date.now()>=INI&&Date.now()<FIN); // arranca sola el 15-dic 4:00 am Bogotá (cesar 14-dic)
   if(!on) return;
   window.EP_NAV={fin:FIN};
   document.documentElement.classList.add('ep-nav');

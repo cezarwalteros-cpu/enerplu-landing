@@ -683,6 +683,8 @@ html,body{margin:0;padding:0;background:#000}
 .ep-root .ep-tr-amt small { display: block; color: var(--ep-muted); font-size: 12.5px; }
 .ep-root .ep-tr-amt strong { display: block; font: 800 30px/1.15 var(--ep-display); color: var(--ep-ok); font-variant-numeric: tabular-nums; }
 .ep-root .ep-tr-amt s { color: var(--ep-faint); font-size: 14px; }
+.ep-root .ep-tr-amt-btn { display: block; margin: 8px auto 0; }
+.ep-root .ep-tr-exact { margin: 8px 0 10px; text-align: center; font-weight: 700; font-size: 14px; color: var(--ep-err, #b42318); }
 .ep-root .ep-tr-copy { display: flex; justify-content: space-between; align-items: center; gap: 10px; border: 1px solid var(--ep-line); border-radius: 10px; padding: 10px 12px; margin-top: 8px; }
 .ep-root .ep-tr-copy small { display: block; color: var(--ep-muted); font-size: 12px; }
 .ep-root .ep-tr-copy b { font-size: 17px; letter-spacing: .02em; font-variant-numeric: tabular-nums; }
@@ -5043,7 +5045,8 @@ window.EP_CONFIG.tracking.fireStandardEvents = true;
         '<p class="ep-thanks-num">Pedido <b>' + R.esc(j.order_number || '') + '</b>' + (j.dry_run ? ' (prueba, no se creó)' : '') + '</p>' +
         '<p class="ep-tr-pill">Pago pendiente de comprobante</p>' +
         '<div class="ep-tr-box"><p class="ep-tr-h">1. Transfiere este valor</p>' +
-          '<div class="ep-tr-amt"><small>Total con descuento por pago anticipado</small><strong>' + R.money(total) + '</strong>' + (list > total ? '<s>' + R.money(list) + '</s>' : '') + '</div>' +
+          '<div class="ep-tr-amt"><small>Total con descuento por pago anticipado</small><strong>' + R.money(total) + '</strong>' + (list > total ? '<s>' + R.money(list) + '</s>' : '') + '<button type="button" class="ep-tr-btn ep-tr-amt-btn" data-ep-copy="' + Math.round(total) + '">Copiar valor</button></div>' +
+          '<p class="ep-tr-exact">Transfiere el valor exacto, sin redondear, o tu pedido no sale.</p>' +
           copy(t.llave_label || 'Llave Bancolombia', t.llave) + copy(t.cuenta_label || 'Cuenta Bancolombia', t.cuenta) +
           (t.titular ? '<p class="ep-tr-tit">Titular: <b>' + R.esc(t.titular) + '</b> · ' + R.esc(t.banco || 'Bancolombia') + '</p>' : '') + '</div>' +
         '<div class="ep-tr-box"><p class="ep-tr-h">2. Envíanos el comprobante</p>' +

@@ -443,7 +443,8 @@
       '<div class="ring">' + ico("check") + "</div>" +
       "<h3>" + (d.paid ? "¡Pago aprobado!" : "¡Pedido recibido" + (first ? ", " + first : "") + "!") + "</h3>" +
       (j.order_number ? '<span class="num2">Pedido ' + esc(j.order_number) + (j.dry_run ? " (prueba, no se creó)" : "") + "</span>" : "") +
-      (tr ? "<p>Transfiere <b>" + fmt(d.total) + "</b> y envíanos el comprobante. Apenas lo verifiquemos, tu pedido sale a despacho.</p>" + trBox
+      (tr ? "<p>Transfiere <b style=\"font-size:24px\">" + fmt(d.total) + "</b> y envíanos el comprobante. Apenas lo verifiquemos, tu pedido sale a despacho.</p>" +
+          '<p style="color:#b42318;font-weight:700">Transfiere el valor exacto, sin redondear, o tu pedido no sale.</p>' + trBox
           : "<p>Te escribimos al WhatsApp <b>" + esc(tel) + "</b> para confirmar tu envío. Ten tu celular a la mano.</p>") +
       '<ul class="okl">' + li + "</ul>" +
       (mun ? '<div class="eta">' + ico("cal") + "<span>Llega en 3 a 4 días hábiles a " + esc(mun) + "</span></div>" : "") +

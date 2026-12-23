@@ -16,9 +16,14 @@ const sigue = () => new Response(null, { headers: { 'x-middleware-next': '1' } }
 
 export default function middleware(request) {
   try {
-    if (!ACTIVA) return sigue();
     const url = new URL(request.url);
     const host = url.hostname;
+    // drhercules.lat (cesar 23-dic): dominio limpio que muestra en la raíz la misma página de tiendavital.lat/vital (/siempre, con Navidad), sin redirección.
+    // En vistas previas se prueba con ?drh=1.
+    if (url.pathname === '/' && (host === 'drhercules.lat' || host === 'www.drhercules.lat' || (host.endsWith('.vercel.app') && url.searchParams.get('drh') === '1'))) {
+      return new Response(null, { headers: { 'x-middleware-rewrite': new URL('/siempre' + url.search, url).toString() } });
+    }
+    if (!ACTIVA) return sigue();
     const prueba = host.endsWith('.vercel.app');           // vistas previas: solo con ?ab8=
     if (!prueba && !HOSTS.includes(host)) return sigue();
     const forzada = (url.searchParams.get('ab8') || '').toUpperCase();

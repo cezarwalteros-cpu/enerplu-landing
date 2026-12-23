@@ -63,7 +63,7 @@
           "value": "drhercules.lat"
         }
       ],
-      "destination": "/vital"
+      "destination": "/siempre"
     },
     {
       "source": "/",
@@ -73,7 +73,7 @@
           "value": "www.drhercules.lat"
         }
       ],
-      "destination": "/vital"
+      "destination": "/siempre"
     },
     {
       "source": "/m/f01.png",

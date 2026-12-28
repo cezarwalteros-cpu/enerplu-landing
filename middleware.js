@@ -23,6 +23,8 @@ export default function middleware(request) {
   try {
     const url = new URL(request.url);
     const host = url.hostname;
+    // cesar 28-dic: las guías PDF de regalo siguen abiertas en pedido.enerplu.com (los clientes tienen ese enlace).
+    if (APAGADOS.includes(host) && (url.pathname === '/guias' || url.pathname.startsWith('/guias/'))) return sigue();
     if (APAGADOS.includes(host)) {
       return new Response('Página no disponible', { status: 404, headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex' } });
     }

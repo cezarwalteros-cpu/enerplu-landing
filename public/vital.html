@@ -3517,11 +3517,12 @@ window.EP_CONFIG.checkout.mode = 'inline';
 window.EP_CONFIG.checkout.funnelLite = true;
 window.EP_CONFIG.theme = 'negro';
 window.EP_CONFIG.tracking.fireStandardEvents = true;
-/* NAVIDAD (cesar 9-dic-2026): oferta para TODOS hasta el 26-dic 11:59 pm Bogotá. Reutiliza la vista B de E11.
+/* NAVIDAD -> FIN DE AÑO (cesar 27-dic-2026: misma oferta, nombre 'Fin de Año', hasta el 31-dic 11:59 pm Bogotá).
+   Antes: NAVIDAD (cesar 9-dic-2026) hasta el 26-dic. Reutiliza la vista B de E11.
    1 caja $94.900 · 3 cajas $134.900 · caja extra $34.900 (checkout 'enerplu-navidad').
-   Se apaga sola el 27-dic 00:00 Bogotá (vuelve la página de siempre). Forzar: ?nav=1 · apagar: ?nav=0 */
+   Se apaga sola el 1-ene-2027 00:00 Bogotá (vuelve la página de siempre). Forzar: ?nav=1 · apagar: ?nav=0 */
 (function(){try{
-  var q=new URLSearchParams(location.search), INI=Date.UTC(2026,11,15,9,0,0), FIN=Date.UTC(2026,11,27,5,0,0), f=q.get('nav');
+  var q=new URLSearchParams(location.search), INI=Date.UTC(2026,11,15,9,0,0), FIN=Date.UTC(2027,0,1,5,0,0), f=q.get('nav');
   var on=f==='1'||(f!=='0'&&Date.now()>=INI&&Date.now()<FIN); // arranca sola el 15-dic 4:00 am Bogotá (cesar 14-dic)
   if(!on) return;
   window.EP_NAV={fin:FIN};
@@ -5941,16 +5942,16 @@ html.ep-nav .eph-card.d3{position:relative;overflow:visible!important}
   var pad=function(n){return String(n).padStart(2,'0');};
   /* 1. Franja de Navidad arriba con cuenta regresiva real al 26-dic 11:59 pm */
   var bar=document.createElement('div'); bar.className='nvbar';
-  bar.innerHTML='<b>OFERTA DE NAVIDAD</b> · válida hasta el 26 de diciembre<div class="nvcd"><span data-k="d">--<small>días</small></span><span data-k="h">--<small>horas</small></span><span data-k="m">--<small>min</small></span><span data-k="s">--<small>seg</small></span></div>';
+  bar.innerHTML='<b>OFERTA DE FIN DE AÑO</b> · válida hasta el 31 de diciembre<div class="nvcd"><span data-k="d">--<small>días</small></span><span data-k="h">--<small>horas</small></span><span data-k="m">--<small>min</small></span><span data-k="s">--<small>seg</small></span></div>';
   function tick(){var r=Math.max(0,N.fin-Date.now())/1000,d=Math.floor(r/86400);r-=d*86400;var h=Math.floor(r/3600);r-=h*3600;var m=Math.floor(r/60),s=Math.floor(r-m*60);
     var o={d:d,h:h,m:m,s:s};bar.querySelectorAll('[data-k]').forEach(function(e){e.firstChild.nodeValue=pad(o[e.getAttribute('data-k')]);});}
   function put(){if(!document.body||bar.parentNode)return;document.body.insertBefore(bar,document.body.firstChild);tick();setInterval(tick,1000);}
   if(document.body)put();else document.addEventListener('DOMContentLoaded',put);
   /* 2. Textos de la oferta */
   var R=window.EP_RENDER;
-  function txt(){document.querySelectorAll('.eph-card.d3').forEach(function(c){if(!c.querySelector('.nvhat')){var s=document.createElement('span');s.className='nvhat';s.setAttribute('aria-hidden','true');c.appendChild(s);}});var t=document.getElementById('eph-title');if(t)t.textContent='Oferta de Navidad: solo hasta el 26 de diciembre';
+  function txt(){var t=document.getElementById('eph-title');if(t)t.textContent='Oferta de Fin de Año: solo hasta el 31 de diciembre';
     document.querySelectorAll('.d3-hook').forEach(function(h){if(h.getAttribute('data-nv'))return;h.setAttribute('data-nv','1');h.className='nvvs';
-      h.innerHTML='<span class="o"><small>Antes</small><s>2 cajas</s>$129.900</span><span class="a">&#10140;</span><span class="n"><small>Navidad</small><b>3 cajas</b>$134.900</span>';
+      h.innerHTML='<span class="o"><small>Antes</small><s>2 cajas</s>$129.900</span><span class="a">&#10140;</span><span class="n"><small>Fin de Año</small><b>3 cajas</b>$134.900</span>';
       var p=document.createElement('span');p.className='d3-hook';p.setAttribute('data-nv','1');p.textContent='Te llevas 1 caja más por solo $5.000';h.parentNode.insertBefore(p,h.nextSibling);});
     document.querySelectorAll('.d3up .t').forEach(function(t){if(/39\.900/.test(t.innerHTML))t.innerHTML='Agrega 1 caja más por solo <span>+$34.900</span>';});
     document.querySelectorAll('.d3up .r').forEach(function(r){r.textContent=r.textContent.replace('$174.800','$169.800');});
@@ -5968,7 +5969,7 @@ html.ep-nav .eph-card.d3{position:relative;overflow:visible!important}
   if(!seen) setTimeout(function(){
     if(document.querySelector('.ep-modal.is-open,[data-ep-form].is-open'))return;
     var w=document.createElement('div');w.className='nvpop';w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');
-    w.innerHTML='<div class="nvbox"><button type="button" class="nvx" aria-label="Cerrar">&times;</button><img src="/img/navidad-santa.webp" alt="Papá Noel trajo más por menos con ENERPLU" width="800" height="600"><div class="nvin"><span class="nvk">SOLO HASTA EL 26 DE DICIEMBRE</span><h2>¡Papá Noel trajo <em>más por menos!</em></h2><p>El suplemento masculino más vendido del último año, ahora con precio de Navidad.</p><div class="nvchk"><span>100% natural</span><span>Pago al recibir</span><span>Envío gratis</span></div><button type="button" class="nvgo">Mira la oferta navideña</button></div></div>';
+    w.innerHTML='<div class="nvbox"><button type="button" class="nvx" aria-label="Cerrar">&times;</button><div class="nvin" style="margin-top:0;padding-top:26px"><span class="nvk">SOLO HASTA EL 31 DE DICIEMBRE</span><h2>¡Cierra el año con <em>más por menos!</em></h2><p>El suplemento masculino más vendido del último año, ahora con precio de Fin de Año.</p><div class="nvchk"><span>100% natural</span><span>Pago al recibir</span><span>Envío gratis</span></div><button type="button" class="nvgo">Mira la oferta de Fin de Año</button></div></div>';
     document.body.appendChild(w);try{sessionStorage.setItem('ep_nvpop','1');}catch(e){}
     ev('popup_view',{v:'navidad'});
     function close(how){w.hidden=true;ev('popup_close',{v:'navidad',how:how});}

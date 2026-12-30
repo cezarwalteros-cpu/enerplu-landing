@@ -5958,7 +5958,9 @@ html.ep-nav .eph-card.d3{position:relative;overflow:visible!important}
   var pad=function(n){return String(n).padStart(2,'0');};
   /* 1. Franja de Navidad arriba con cuenta regresiva real al 26-dic 11:59 pm */
   var bar=document.createElement('div'); bar.className='nvbar';
-  bar.innerHTML='<b>OFERTA DE FIN DE AÑO</b> · válida hasta el 31 de diciembre<div class="nvcd"><span data-k="d">--<small>días</small></span><span data-k="h">--<small>horas</small></span><span data-k="m">--<small>min</small></span><span data-k="s">--<small>seg</small></span></div>';
+  var bd=new Date(Date.now()-5*3600000).getUTCDate(); /* cesar 30-dic: el contador dice si termina mañana u hoy (fecha Bogotá) */
+  var lema=bd===31?'· <b>termina HOY</b> a las 11:59 pm':(bd===30?'· termina <b>MAÑANA</b> 31 de diciembre':'· válida hasta el 31 de diciembre');
+  bar.innerHTML='<b>OFERTA DE FIN DE AÑO</b> '+lema+'<div class="nvcd"><span data-k="d">--<small>días</small></span><span data-k="h">--<small>horas</small></span><span data-k="m">--<small>min</small></span><span data-k="s">--<small>seg</small></span></div>';
   function tick(){var r=Math.max(0,N.fin-Date.now())/1000,d=Math.floor(r/86400);r-=d*86400;var h=Math.floor(r/3600);r-=h*3600;var m=Math.floor(r/60),s=Math.floor(r-m*60);
     var o={d:d,h:h,m:m,s:s};bar.querySelectorAll('[data-k]').forEach(function(e){e.firstChild.nodeValue=pad(o[e.getAttribute('data-k')]);});}
   function put(){if(!document.body||bar.parentNode)return;document.body.insertBefore(bar,document.body.firstChild);tick();setInterval(tick,1000);}

@@ -5959,7 +5959,7 @@ html.ep-nav .eph-card.d3{position:relative;overflow:visible!important}
   /* 1. Franja de Navidad arriba con cuenta regresiva real al 26-dic 11:59 pm */
   var bar=document.createElement('div'); bar.className='nvbar';
   var bo=new Date(Date.now()-5*3600000), bd=bo.getUTCMonth()===0?bo.getUTCDate():0; /* cesar 31-dic: oferta extendida al lunes 4-ene 11:59 pm; dice si termina mañana u hoy (fecha Bogotá) */
-  var lema=bd===4?'· <b>termina HOY</b> a las 11:59 pm':(bd===3?'· termina <b>MAÑANA</b> lunes 4 de enero':'· <b>¡LA EXTENDIMOS!</b> Aprovéchala hasta el lunes 4 de enero');
+  var lema=bd===4?'· <b>termina HOY</b> a las 11:59 pm':(bd===3?'· termina <b>MAÑANA</b> lunes 4 de enero':'· <b>¡Arranca el 2027 con todo!</b> Te dimos 4 días más: 3 cajas + retardante por $134.900 hasta el lunes 4 de enero');
   bar.innerHTML='<b>OFERTA DE FIN DE AÑO</b> '+lema+'<div class="nvcd"><span data-k="d">--<small>días</small></span><span data-k="h">--<small>horas</small></span><span data-k="m">--<small>min</small></span><span data-k="s">--<small>seg</small></span></div>';
   function tick(){var r=Math.max(0,N.fin-Date.now())/1000,d=Math.floor(r/86400);r-=d*86400;var h=Math.floor(r/3600);r-=h*3600;var m=Math.floor(r/60),s=Math.floor(r-m*60);
     var o={d:d,h:h,m:m,s:s};bar.querySelectorAll('[data-k]').forEach(function(e){e.firstChild.nodeValue=pad(o[e.getAttribute('data-k')]);});}
@@ -5967,7 +5967,7 @@ html.ep-nav .eph-card.d3{position:relative;overflow:visible!important}
   if(document.body)put();else document.addEventListener('DOMContentLoaded',put);
   /* 2. Textos de la oferta */
   var R=window.EP_RENDER;
-  function txt(){var t=document.getElementById('eph-title');if(t)t.textContent='¡Extendimos la oferta de Fin de Año hasta el lunes 4 de enero!';
+  function txt(){var t=document.getElementById('eph-title');if(t)t.textContent='¡Arranca el 2027 con todo! 3 cajas + retardante por $134.900 hasta el lunes 4 de enero';
     document.querySelectorAll('.d3-hook').forEach(function(h){if(h.getAttribute('data-nv'))return;h.setAttribute('data-nv','1');h.className='nvvs';
       h.innerHTML='<span class="o"><small>Antes</small><s>2 cajas</s>$129.900</span><span class="a">&#10140;</span><span class="n"><small>Fin de Año</small><b>3 cajas</b>$134.900</span>';
       var p=document.createElement('span');p.className='d3-hook';p.setAttribute('data-nv','1');p.textContent='Te llevas 1 caja más por solo $5.000';h.parentNode.insertBefore(p,h.nextSibling);});
@@ -5987,7 +5987,7 @@ html.ep-nav .eph-card.d3{position:relative;overflow:visible!important}
   if(!seen) setTimeout(function(){
     if(document.querySelector('.ep-modal.is-open,[data-ep-form].is-open'))return;
     var w=document.createElement('div');w.className='nvpop';w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');
-    w.innerHTML='<div class="nvbox"><button type="button" class="nvx" aria-label="Cerrar">&times;</button><div class="nvin" style="margin-top:0;padding-top:26px"><span class="nvk">¡EXTENDIDA HASTA EL LUNES 4 DE ENERO!</span><h2>¡Cierra el año con <em>más por menos!</em></h2><p>El suplemento masculino más vendido del último año, ahora con precio de Fin de Año.</p><div class="nvchk"><span>100% natural</span><span>Pago al recibir</span><span>Envío gratis</span></div><button type="button" class="nvgo">Mira la oferta de Fin de Año</button></div></div>';
+    w.innerHTML='<div class="nvbox"><button type="button" class="nvx" aria-label="Cerrar">&times;</button><div class="nvin" style="margin-top:0;padding-top:26px"><span class="nvk">4 DÍAS MÁS: HASTA EL LUNES 4 DE ENERO</span><h2>¡Arranca el 2027 con <em>más por menos!</em></h2><p>El suplemento masculino más vendido del último año, ahora con precio de Fin de Año.</p><div class="nvchk"><span>100% natural</span><span>Pago al recibir</span><span>Envío gratis</span></div><button type="button" class="nvgo">Mira la oferta de Fin de Año</button></div></div>';
     document.body.appendChild(w);try{sessionStorage.setItem('ep_nvpop','1');}catch(e){}
     ev('popup_view',{v:'navidad'});
     function close(how){w.hidden=true;ev('popup_close',{v:'navidad',how:how});}
